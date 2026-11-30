@@ -115,6 +115,3 @@ Developed as part of the CODTECH IT SOLUTIONS PRIVATE LIMITED Internship Program
 **Developed by:** BHARATH M  
 **Intern ID:** CIS100  
 **Organization:** CODTECH IT SOLUTIONS PRIVATE LIMITED  
-**Domain:** Frontend Web Development
-gin and newsletter actions are simulated; nothing is sent to a server.
-Testimonials are placeholder text.
