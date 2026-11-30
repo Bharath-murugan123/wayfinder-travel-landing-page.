@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Wayfinder - responsive travel discovery and booking landing page demo.">
+  <title>Wayfinder - Explore More. Experience Life.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. NAVBAR -->
+  <header class="header" id="header">
+    <div class="nav-container">
+      <a href="#hero" class="logo"><i class="fa-solid fa-compass"></i> Wayfinder</a>
+
+      <nav class="navbar" id="navbar" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="#hero" class="nav-link active">Home</a></li>
+          <li><a href="#destinations" class="nav-link">Destinations</a></li>
+          <li><a href="#packages" class="nav-link">Packages</a></li>
+          <li><a href="#categories" class="nav-link">Explore</a></li>
+          <li><a href="#about" class="nav-link">About Us</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-outline" id="loginBtn">Login</button>
+        <button class="btn btn-primary" id="bookNowBtn">Book Now</button>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+          <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. HERO -->
+    <section class="hero" id="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content container">
+        <span class="hero-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> Your next adventure starts here</span>
+        <h1 class="hero-title">Discover Your Next Great Adventure</h1>
+        <p class="hero-subtitle">From calm beaches to towering mountains, find incredible places and plan trips you will never forget.</p>
+
+        <div class="hero-buttons">
+          <a href="#destinations" class="btn btn-primary btn-lg">Explore Destinations</a>
+          <a href="#packages" class="btn btn-secondary btn-lg">Discover Packages</a>
+        </div>
+
+        <div class="search-box">
+          <form id="searchForm" class="search-form" novalidate>
+            <div class="search-field">
+              <i class="fa-solid fa-location-dot"></i>
+              <div>
+                <label for="searchDestination">Destination</label>
+                <input type="text" id="searchDestination" placeholder="Where are you going?">
+              </div>
+            </div>
+            <div class="search-field">
+              <i class="fa-solid fa-calendar-days"></i>
+              <div>
+                <label for="searchDate">Travel Date</label>
+                <input type="date" id="searchDate">
+              </div>
+            </div>
+            <div class="search-field">
+              <i class="fa-solid fa-user-group"></i>
+              <div>
+                <label for="searchTravelers">Travelers</label>
+                <select id="searchTravelers">
+                  <option value="1">1 Traveler</option>
+                  <option value="2" selected>2 Travelers</option>
+                  <option value="3">3 Travelers</option>
+                  <option value="4">4+ Travelers</option>
+                </select>
+              </div>
+            </div>
+            <div class="search-field">
+              <i class="fa-solid fa-compass"></i>
+              <div>
+                <label for="searchCategory">Category</label>
+                <select id="searchCategory">
+                  <option value="all">All Categories</option>
+                  <option value="beach">Beach Escapes</option>
+                  <option value="mountain">Mountain Adventure</option>
+                  <option value="cultural">Cultural Journey</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary search-btn"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+          </form>
+          <p class="form-error" id="searchError" role="alert"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DESTINATIONS -->
+    <section class="section" id="destinations">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Explore Popular Destinations</h2>
+          <p>Find inspiration for your next unforgettable journey.</p>
+        </div>
+        <div class="filter-buttons reveal">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="india">India</button>
+          <button class="filter-btn" data-filter="international">International</button>
+        </div>
+        <div class="destinations-grid" id="destinationsGrid"></div>
+        <p class="empty-msg" id="destEmpty" hidden>No destinations match your search. Try a different keyword.</p>
+      </div>
+    </section>
+
+    <!-- 4. PACKAGES -->
+    <section class="section bg-light" id="packages">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Find the Perfect Travel Package</h2>
+          <p>Hand-picked itineraries designed for great memories.</p>
+        </div>
+        <div class="packages-grid" id="packagesGrid"></div>
+      </div>
+    </section>
+
+    <!-- 5. CATEGORIES -->
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Travel Your Way</h2>
+          <p>Pick a travel style and we will point you to the right trips.</p>
+        </div>
+        <div class="categories-grid">
+          <article class="category-card cat-beach reveal">
+            <div class="category-content">
+              <div class="cat-icon"><i class="fa-solid fa-umbrella-beach"></i></div>
+              <h3>Beach Escapes</h3>
+              <p>Quiet shores, clear water and slow coastal days.</p>
+              <button class="btn btn-sm btn-primary category-explore-btn" data-category="Beach Escapes">Explore</button>
+            </div>
+          </article>
+          <article class="category-card cat-mountain reveal">
+            <div class="category-content">
+              <div class="cat-icon"><i class="fa-solid fa-mountain"></i></div>
+              <h3>Mountain Adventures</h3>
+              <p>High peaks, trekking trails and crisp air.</p>
+              <button class="btn btn-sm btn-primary category-explore-btn" data-category="Mountain Adventures">Explore</button>
+            </div>
+          </article>
+          <article class="category-card cat-culture reveal">
+            <div class="category-content">
+              <div class="cat-icon"><i class="fa-solid fa-landmark"></i></div>
+              <h3>Cultural Journeys</h3>
+              <p>Old forts, local food and living traditions.</p>
+              <button class="btn btn-sm btn-primary category-explore-btn" data-category="Cultural Journeys">Explore</button>
+            </div>
+          </article>
+          <article class="category-card cat-wild reveal">
+            <div class="category-content">
+              <div class="cat-icon"><i class="fa-solid fa-binoculars"></i></div>
+              <h3>Wildlife Experiences</h3>
+              <p>Safaris, national parks and natural habitats.</p>
+              <button class="btn btn-sm btn-primary category-explore-btn" data-category="Wildlife Experiences">Explore</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. WHY CHOOSE US -->
+    <section class="section bg-light" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Your Journey, Our Priority</h2>
+          <p>Why travelers keep coming back every season.</p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card reveal">
+            <div class="feature-icon"><i class="fa-solid fa-route"></i></div>
+            <h3>Carefully Curated Trips</h3>
+            <p>Every itinerary is planned by people who have actually been there.</p>
+          </div>
+          <div class="feature-card reveal">
+            <div class="feature-icon"><i class="fa-solid fa-tags"></i></div>
+            <h3>Fair Prices</h3>
+            <p>Clear pricing with no hidden fees, from budget stays to luxury.</p>
+          </div>
+          <div class="feature-card reveal">
+            <div class="feature-icon"><i class="fa-solid fa-heart"></i></div>
+            <h3>Personal Touch</h3>
+            <p>Adjust the pace and the stops to match how you like to travel.</p>
+          </div>
+          <div class="feature-card reveal">
+            <div class="feature-icon"><i class="fa-solid fa-headset"></i></div>
+            <h3>Easy Booking</h3>
+            <p>Simple browsing, a quick booking flow and support when you need it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. OFFERS -->
+    <section class="section">
+      <div class="container">
+        <div class="offers-banner reveal">
+          <h2>Make Your Next Trip Extra Special</h2>
+          <p>Seasonal discounts on top domestic and international getaways.</p>
+          <div class="offers-badges">
+            <span class="offer-pill"><i class="fa-solid fa-percent"></i> 20% off domestic packages</span>
+            <span class="offer-pill"><i class="fa-solid fa-percent"></i> 15% off international trips</span>
+          </div>
+          <button class="btn btn-secondary btn-lg" id="exploreOffersBtn">Explore Offers</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TESTIMONIALS -->
+    <section class="section bg-light">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Memories Made on the Road</h2>
+          <p>Sample stories (placeholder text for this demo).</p>
+        </div>
+        <div class="testimonials-grid">
+          <figure class="testimonial-card reveal">
+            <div class="stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            <blockquote>"The houseboat stay was the calmest two days of our year. Everything ran on time."</blockquote>
+            <figcaption><span class="avatar">AK</span><span><strong>Arun K.</strong><small>Chennai</small></span></figcaption>
+          </figure>
+          <figure class="testimonial-card reveal">
+            <div class="stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            <blockquote>"Temples, beaches and great food. The itinerary had the right amount of free time."</blockquote>
+            <figcaption><span class="avatar">MS</span><span><strong>Meera S.</strong><small>Bengaluru</small></span></figcaption>
+          </figure>
+          <figure class="testimonial-card reveal">
+            <div class="stars" aria-label="4.5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+            <blockquote>"Our guide in the mountains knew every trail. We will be booking again."</blockquote>
+            <figcaption><span class="avatar">RP</span><span><strong>Rahul P.</strong><small>Delhi</small></span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. NEWSLETTER / CONTACT -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="newsletter-box reveal">
+          <h2>Get Travel Inspiration in Your Inbox</h2>
+          <p>Destination guides and offers, once a month.</p>
+          <form id="newsletterForm" class="newsletter-form" novalidate>
+            <div class="newsletter-input">
+              <i class="fa-regular fa-envelope"></i>
+              <input type="email" id="newsletterEmail" placeholder="Enter your email address" aria-label="Email address">
+            </div>
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </form>
+          <p class="newsletter-msg" id="newsletterMessage" role="status"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 10. FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#hero" class="logo footer-logo"><i class="fa-solid fa-compass"></i> Wayfinder</a>
+          <p class="footer-desc">Explore more. Experience life. A demo travel site built with HTML, CSS and JavaScript.</p>
+          <div class="social-icons">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+        <div>
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#destinations">Destinations</a></li>
+            <li><a href="#packages">Packages</a></li>
+            <li><a href="#categories">Explore</a></li>
+            <li><a href="#about">About Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Popular Places</h3>
+          <ul class="footer-links">
+            <li><a href="#destinations">Kerala</a></li>
+            <li><a href="#destinations">Goa</a></li>
+            <li><a href="#destinations">Bali</a></li>
+            <li><a href="#destinations">Maldives</a></li>
+            <li><a href="#destinations">Switzerland</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Support</h3>
+          <ul class="footer-links">
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Safety Guidelines</a></li>
+            <li><a href="#">Cancellation Policy</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="year"></span> Wayfinder. Frontend portfolio project, no real bookings.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button id="backToTop" class="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close dialog">&times;</button>
+      <div class="modal-icon"><i class="fa-solid fa-circle-info"></i></div>
+      <h3 id="modalTitle">Demo</h3>
+      <p id="modalText"></p>
+      <button class="btn btn-primary" id="modalActionBtn">Got it</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
